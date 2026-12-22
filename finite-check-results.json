@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "warning": "Finite exact checks support, but do not prove, universal statements.",
+  "original_tree_bound": "1<=a,b<=5; a+b<=7; 0<=i<=floor((a+b)/2)+1",
+  "tree_count": 4990,
+  "slice_cases": 82,
+  "branches": {
+    "positive": 44,
+    "zero": 10,
+    "impossible": 28
+  },
+  "symbolic_kernel_identities": 4,
+  "manuscript_sha256": "7b970743733f22f6397bc51bc891e85ea27c7651562531ddcd8b38dfc1957fdb"
+}

@@ -1,0 +1,12 @@
+# Bounded public comparison, 22 December 2026
+
+The candidate theorem covers positive multiplicities a,b without bounds and every nonzero slice. The general arbitrary-label conjecture remains unresolved by this manuscript. This comparison does not establish historical priority or referee correctness.
+
+- Lin–Ma, arXiv:2104.10539v2, is the originating work; its live record confirms the authors and 2021 version date: https://arxiv.org/abs/2104.10539v2 .
+- Schubr, edition 3 dated 3 December 2026, states bounded-prefix and restricted-slice results, plus a result about a double-insertion intermediary before coefficient extraction. These are overlapping special cases, not a stated theorem covering arbitrary a,b and all slices: https://research.luminaryoddities.org/LO-2026-0231/v/3 . The full PDF was accessed after retry through its actual page link: https://research.luminaryoddities.org/LO-2026-0231/v/3/files/Multiset_Schett_Polynomials_Edition_3.pdf . Its theorem statements were compared at bounded preflight depth; the proofs were not fully independently audited.
+- The six-prefix theorem explicitly quantifies over ordered compositions of 6 and arbitrary final block K. In the two-label subcase this gives a=6, b arbitrary: https://raw.githubusercontent.com/therealamitp/lin-ma-schett-search/ceefa79ff64a265396afac47e656c7e2cf585244/docs/six-prefix-proof.md .
+- The plane-and-singleton theorem explicitly permits repeated least label with all later labels singleton, including a arbitrary, b=1: https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/lin-ma-schett/PLANE_AND_SINGLETON.md .
+- Zhang–Zhao's live full text studies leaf enumerators rather than the complete parity slices: https://arxiv.org/html/2610.00966v1 .
+
+Actual live web queries: `"Schett" "Schubr" real rooted`; `"multiset Schett" proof two labels`; `"Schett" "six" "trureturing"`; `"Schett" "two-label" proof`; `"Schett" "arbitrary" "two" "multiplicities"`. No full same-range theorem was located by these bounded queries. The earlier bounded comparison informed source selection; this is a refresh of that bounded comparison, not an independent broad literature search. Unindexed or differently phrased results, private manuscripts, full citation graph searches, and full revalidation of external proofs remain uncovered. Search snippets alone were not used to certify proof correctness.
+

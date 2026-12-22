@@ -1,0 +1,16 @@
+import Schett.PositiveSourceRecombination
+#print axioms Schett.PositiveSourceExpansion.flowEval_eq_map_coe
+#print axioms Schett.PositiveSourceExpansion.flowEval_N
+#print axioms Schett.PositiveSourceExpansion.flowEval_pullback
+#print axioms Schett.PositiveSourceExpansion.euler_term
+#print axioms Schett.PositiveSourceExpansion.euler_extraction_eq_sum
+#print axioms Schett.PositiveSourceExpansion.source_power_factor
+#print axioms Schett.PositiveSourceExpansion.eval₂_extraction_normalized
+#print axioms Schett.PositiveSourceExpansion.eval₂_euler_normalized
+#print axioms Schett.PositiveSourceExpansion.flowEval_actualH
+#print axioms Schett.PositiveSourceExpansion.N_clearedJ
+#print axioms Schett.PositiveSourceExpansion.flowEval_NactualJ
+#print axioms Schett.PositiveSourceRecombination.actualH_expansion
+#print axioms Schett.PositiveSourceRecombination.actualNJ_expansion
+#print axioms Schett.PositiveSourceRecombination.source_recombination
+#print axioms Schett.PositiveSourceRecombination.actualY_eval_eq_forest_coefficient

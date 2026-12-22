@@ -1,0 +1,15 @@
+name = "schett_formalization"
+version = "0.1.0"
+defaultTargets = ["Schett"]
+
+[[require]]
+name = "RealRooted"
+path = "../vendor/RealRooted"
+
+[[lean_lib]]
+name = "Schett"
+
+[leanOptions]
+autoImplicit = false
+maxRecDepth = 2000
+

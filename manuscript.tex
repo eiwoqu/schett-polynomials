@@ -1,0 +1,1416 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=30mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{booktabs,longtable}
+\emergencystretch=1.5em
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\RHP}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathsf{ee}}
+\renewcommand{\oe}{\mathsf{oe}}
+\newcommand{\coeff}[2]{[#1^{#2}]}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\title{Real-rootedness of two-label multiset Schett polynomials}
+\date{}
+\begin{document}
+\begin{abstract}
+Lin and Ma conjectured that every nonzero reduced multiset Schett polynomial obtained by fixing the even-level statistic is real-rooted. For two distinct labels with arbitrary positive multiplicities, we prove that every nonzero slice has only nonpositive real zeros. The proof expresses each slice as a parity transform of a polynomial obtained from two correlated sources. A mixed coefficient kernel preserves their joint half-plane stability. We establish this property in two overlapping ranges of the coefficient index, using a Meixner--Pollaczek generating function in the first range and a differential inequality in the second. Zero slices and degenerate parameter cases are treated separately. The original combinatorial theorem is also formalized in Lean.
+\end{abstract}
+\maketitle
+\section{Introduction}
+\label{sec:introduction}
+
+Let $M$ be a finite multiset of positive integers. A weakly increasing
+plane tree on $M$ has vertex multiset $M\uplus\{0\}$, root label $0$,
+and labels weakly increasing both along every path from the root and
+from left to right among the children of each vertex. Let $\mathcal T_M$
+denote the set of these trees. The level of a
+vertex is its distance from the root. Write $\ee(T)$ and $\oe(T)$ for
+the numbers of vertices of even outdegree at even and odd levels,
+respectively. In particular, leaves have even outdegree.
+
+Lin and Ma~\cite{LM2025} introduced multiset Schett polynomials in
+their study of symmetries of these statistics. Among other results,
+they proved partial $\gamma$-positivity and proposed a real-rootedness
+conjecture for the one-variable slices
+\begin{equation}\label{eq:general-slice}
+ \widehat S_{M,i}(t)
+   =\sum_{\substack{T\in\mathcal T_M\\
+                   \lfloor\ee(T)/2\rfloor=i}}
+        t^{\lfloor\oe(T)/2\rfloor}.
+\end{equation}
+Their Conjecture~5.1 asserts that every nonzero polynomial in
+\eqref{eq:general-slice} has only real zeros. We prove the conjecture
+when $M$ has two distinct labels.
+
+For positive integers $a,b$, let $\mathcal T_{a,b}$ denote the trees
+with vertex multiset $\{0,1^a,2^b\}$, and put
+\begin{equation}\label{eq:Q-definition}
+ Q_{a,b,i}(t)
+   =\sum_{\substack{T\in\mathcal T_{a,b}\\
+                   \lfloor\ee(T)/2\rfloor=i}}
+       t^{\lfloor\oe(T)/2\rfloor}
+       \qquad(i\ge0).
+\end{equation}
+An increasing relabelling shows that the choice of the two positive
+labels is immaterial.
+
+\begin{theorem}\label{thm:main}
+For all integers $a,b\ge1$ and $i\ge0$, every nonzero
+$Q_{a,b,i}$ has only nonpositive real zeros.
+\end{theorem}
+
+The assertion includes nonzero constants and allows multiple zeros
+and zeros at the origin. The restriction to two labels is essential
+to the proof given here; no conclusion for an arbitrary multiset is
+claimed. For example, $\mathcal T_{1,1}$ consists of the path
+$0\!\to\!1\!\to\!2$ and the tree whose root has children $1,2$.
+Their contributions to $Q_{1,1,0}$ are $1$ and $t$, respectively.
+
+The real-rootedness of a different polynomial on the same tree class
+was established by Zhang and Zhao~\cite{ZZ2026}. They enumerate leaves
+and use maximal-label deletion to derive an operator to which Rolle's
+theorem applies. Their final discussion points out the additional
+degree and level parity information needed for
+\eqref{eq:general-slice}. Here that information is retained in a pair
+of correlated source polynomials and in the three-term coefficient
+kernel acting on them.
+
+The analytic ingredients include several established results.
+The scalar coefficient polynomial
+\[
+ [z^n](1-z^2)^{-p}(w+z)^D,\qquad D\le2p,
+\]
+has only imaginary-axis zeros by a terminating hypergeometric
+specialization of Mart\'inez-Finkelshtein, Morales and
+Perales~\cite[Proposition~4.15(iv)]{MMP2024}. The corresponding
+coefficient functional preserves joint half-plane stability by the
+symbol theorem of Borcea and Br\"and\'en~\cite[Theorem~3.1]{BB2009}.
+We give the parameter substitution explicitly. These scalar facts
+alone do not establish the stability of the mixed kernel required
+for the tree slices. Its three entries have different coefficient
+indices and different exponents $p$, and their interaction must be
+controlled. The proof below establishes the required mixed
+inequality and retains the source correlation through the final
+coefficient extraction. The Meixner--Pollaczek generating function
+used in this argument is classical~\cite[\S18.23]{DLMF}; parameter-shift
+interlacing for this family is also part of the existing
+literature~\cite{JJ2026}.
+
+Section~\ref{sec:functionals} gives the coefficient-functional and
+contiguous-pair lemmas. Section~\ref{sec:kernels} proves the mixed-kernel
+theorem in two overlapping ranges. We then return to trees in
+Section~\ref{sec:sources}, derive the exact correlated source, and
+apply the kernel theorem to its complete algebraic symbol in
+Section~\ref{sec:assembly}. The zero-count branch is treated at the
+end of that section.
+
+We work with the open right half-plane
+$\RHP=\{z\in\CC:\Rea z>0\}$. A nonzero polynomial in several
+variables is called stable if it is nonvanishing when all its
+variables belong to $\RHP$. We distinguish a stable polynomial from
+the zero polynomial, writing ``stable or zero'' when both are
+permitted. Coefficient extraction with a negative index is zero.
+Throughout, $\binom{r}{k}=0$ if $r,k$ are nonnegative integers with
+$k>r$. All formal power series are expanded at the origin.
+
+
+\section{Finite coefficient functionals and contiguous pairs}\label{sec:functionals}
+
+We use the stability convention of Section~\ref{sec:introduction}.
+A locally uniform limit of stable polynomials is nonvanishing or
+identically zero, by Hurwitz's theorem. In particular, a coefficientwise
+limit within a fixed degree bound is stable or zero. This closure fact
+justifies specializations to the boundary of $\RHP$ below.
+A rational function is called
+\emph{positive real} if it is analytic on $\RHP$ and has positive real
+part there.
+
+For $p>0$ and an integer $n$, define
+\begin{equation}\label{eq:functional}
+ L_{n,p}f=[z^n](1-z^2)^{-p}f(z),\qquad L_{n,p}=0\quad(n<0).
+\end{equation}
+The coefficient extraction is formal. In particular, we do not apply a
+zero-free assertion to the weight $(1-z^2)^{-p}$.
+The following fact is a consequence of existing results on
+hypergeometric polynomials and stability preservers. We include the
+parameter reduction because both the degree bound and arbitrarily large
+extraction orders will be needed.
+
+\begin{lemma}\label{lem:functional}
+Let $p>0$, $n\geq0$, and $0\leq D\leq2p$, where $n,D$ are integers.
+On polynomials of degree at most $D$ in $z$, the map $L_{n,p}$ preserves
+joint stability, or gives zero, with every other variable retained.
+Its scalar symbol
+\begin{equation}\label{eq:scalar-symbol}
+ A_{n,p,D}(w)=L_{n,p}(z+w)^D
+\end{equation}
+is either zero or has all its zeros on the imaginary axis.
+\end{lemma}
+
+\begin{proof}
+Write $n=2N+\epsilon$, $\epsilon\in\{0,1\}$. If $D<\epsilon$ the
+symbol is zero. Otherwise set $\ell=\lfloor(D-\epsilon)/2\rfloor$ and
+$k=\min(N,\ell)$. Binomial expansion gives
+\begin{align}\label{eq:finite-hypergeometric}
+ A_{n,p,D}(w)
+ &=\sum_{j=0}^{k}\binom D{2j+\epsilon}
+       \frac{(p)_{N-j}}{(N-j)!}w^{D-2j-\epsilon}\\
+ &=\binom D\epsilon\frac{(p)_N}{N!}w^{D-\epsilon}
+ {}_3F_2\!\left(\begin{matrix}
+ (\epsilon-D)/2,(\epsilon+1-D)/2,-N\\
+ \epsilon+1/2,1-p-N
+ \end{matrix};w^{-2}\right).\notag
+\end{align}
+Here $(a)_0=1$, $(a)_j=a(a+1)\cdots(a+j-1)$ for $j\ge1$, and the hypergeometric expression
+means the finite sum through $j=k$. Its denominators do not vanish in
+that range. The identity follows, for instance, from
+\[
+ \frac{\binom D{2j+\epsilon}}{\binom D\epsilon}
+ =\frac{((\epsilon-D)/2)_j((\epsilon+1-D)/2)_j}
+        {(\epsilon+1/2)_j j!},\qquad
+ \frac{(p)_{N-j}/(N-j)!}{(p)_N/N!}
+ =\frac{(-N)_j}{(1-p-N)_j}.
+\]
+If $k=0$ there is nothing to prove. For $k\geq1$ we apply
+\cite[Proposition~4.15(iv)]{MMP2024}: the degree-$k$ terminating
+${}_3F_2(-k,a_1,a_2;b_1,b_2;X)$ has negative real zeros if
+\[
+ a_1,a_2<-k+1,\qquad b_1>0,\qquad
+ b_2<\min(a_1,a_2)-k+2.
+\]
+The nonzero normalization used in that proposition does not affect
+zeros. If $N\leq\ell$, choose $-N=-k$ as the terminating parameter.
+The other two numerator parameters satisfy the displayed bounds, and
+the last inequality is equivalent to
+$p>(D-\epsilon)/2-1$, which follows from $D\leq2p$.
+If $\ell<N$, choose the numerator $-\ell=-k$ from the half-integer
+pair. The remaining parameters are $-N$ and either
+$-\ell+1/2$ or $-\ell-1/2$. Their minimum is $-N$ and the last
+inequality becomes $p>\ell-1$, again a consequence of $D\leq2p$.
+In both cases $b_2=1-p-N<-k+1$, so no denominator pole occurs through
+degree $k$. The finite polynomial in $X=w^{-2}$ has nonpositive roots;
+its constant term $1$ excludes zero, so all its roots are strictly
+negative. Equation~\eqref{eq:finite-hypergeometric} puts all the
+nonzero roots in $w$ on the imaginary axis; the remaining roots are at
+zero.
+
+To obtain the joint assertion, let $x_1,\ldots,x_r$ be the retained
+variables and bound their degrees by $E_1,\ldots,E_r$. The finite
+algebraic symbol of $L_{n,p}$ tensored with their identity operator is
+\[
+ A_{n,p,D}(w)\prod_{j=1}^r(x_j+y_j)^{E_j}.
+\]
+It is stable when nonzero. The half-plane symbol theorem
+\cite[Theorem~3.1]{BB2009} therefore proves the assertion. If the scalar
+symbol vanishes, the functional vanishes on this degree space. For
+$D=0$ this also follows directly: even $n$ gives a positive scalar
+multiple of the identity on the retained variables and odd $n$ gives
+zero.
+\end{proof}
+
+We shall repeatedly use the following orientation of contiguous pairs.
+
+\begin{lemma}\label{lem:pairs}
+Let $p>0$, $D\geq1$, $n\geq1$, and $D+1\leq2p$. Put
+\[
+ A=L_{n,p}(z+w)^D,\qquad
+ B=L_{n,p+1}(z+w)^D,\qquad
+ C=L_{n-1,p+1}(z+w)^D.
+\]
+Then $A/C$ and $B/C$ are positive real on $\RHP$.
+Moreover, the operator
+\begin{equation}\label{eq:cross-pair-operator}
+ P_0(z)+yP_1(z)\longmapsto
+ L_{n,p}P_0+L_{n-1,p+1}P_1
+\end{equation}
+preserves joint stability or zero on $\deg_zP\leq D$, $\deg_yP\leq1$.
+The same is true of the same-weight operator
+\[
+ P_0(z)+yP_1(z)\longmapsto
+ L_{n,p+1}P_0+L_{n-1,p+1}P_1.
+\]
+The two operator assertions also hold for $n=0$ or $D=0$ by direct
+evaluation; no ratio with a zero denominator is asserted in those cases.
+\end{lemma}
+
+\begin{proof}
+The same-weight assertion follows from Lemma~\ref{lem:functional}
+applied to $(z+w)^D(z+y)$ at weight $p+1$: its image is $C+yB$.
+Consequently $C/B$ has nonnegative real part; its reciprocal $B/C$
+does also. Neither is a purely imaginary constant, as is seen at real
+$w>0$, so the real part is strictly positive.
+
+For the cross-weight assertion set
+\[
+ M=D+1,\quad \alpha=2p+n-D-1>0,\quad
+ T=L_{n,p}(z+w)^M,\quad \theta=w\partial_w.
+\]
+Coefficient comparison gives
+\begin{equation}\label{eq:cross-symbol-identities}
+ A=T'/M,\qquad C=\frac{(M-\theta)(\theta+\alpha)T}{2pM}.
+\end{equation}
+For clarity, the term of $T$ with input exponent $j$ has output
+exponent $\nu=M-j$. Passing to $C$ multiplies its coefficient by
+$j/M$ and by $(p+(n-j)/2)/p$, whose product is
+$(M-\nu)(\nu+\alpha)/(2pM)$. This proves the second identity,
+including the vanishing $j=0$ term.
+
+By Lemma~\ref{lem:functional}, $T$ has imaginary zeros and parity
+$N=M-(n\bmod2)$. Temporarily split repeated imaginary zeros in symmetric
+pairs, preserving parity, degree, and positive leading coefficient.
+Write $t(x)=i^{-N}T(ix)$ and
+\[
+ Q(x)=(M-\theta)(\theta+\alpha)t(x)
+     =M\alpha t+(M-\alpha-1)xt'-x^2t''.
+\]
+At any zero $\xi$ of $t'$, the simple-root Laguerre inequality gives
+$t(\xi)t''(\xi)<0$, and hence
+\begin{equation}\label{eq:cross-critical-sign}
+ Q(\xi)/t(\xi)=M\alpha-\xi^2t''(\xi)/t(\xi)>0.
+\end{equation}
+If $n$ is even, $N=M$, the leading term of $Q$ cancels and
+$\deg Q\leq N-2$. The alternating signs in
+\eqref{eq:cross-critical-sign} give one root in every gap between the
+$N-1$ roots of $t'$. Thus $\deg Q=N-2$ and $Q$ interlaces $t'$.
+If $n$ is odd, $N=M-1$ and $Q$ has degree $N$, with leading
+coefficient $(N+\alpha)$ times that of $t$. The same signs give the
+internal roots and one in each outer gap; $t'$ interlaces $Q$.
+When $N=1$, $t'$ is constant and $Q$ is linear, so this last assertion
+is interpreted directly. These arguments also include $N=2$ and
+constant $Q$.
+
+Rotate back in \eqref{eq:cross-symbol-identities}. The imaginary
+interlacing and the positive leading coefficients show, by partial
+fractions, that
+\begin{equation}\label{eq:foster}
+ \frac AC=\frac{b_0}{w}+b_1w+
+       \sum_j\frac{2d_jw}{w^2+\tau_j^2},
+ \qquad b_0,b_1,d_j\geq0,\quad \tau_j>0.
+\end{equation}
+One can check the sign at each pole on the real rotation: a
+higher-degree numerator has negative real-axis residues and the
+rotation changes that sign; a lower-degree numerator has positive
+residues and no sign change. Every nonzero summand in
+\eqref{eq:foster} has positive real part on $\RHP$. Passing to the
+original repeated-root polynomial is legitimate locally uniformly,
+because $C$ has no zeros in $\RHP$. The limit has nonnegative real
+part and takes a positive value at real $w>0$; the strong minimum
+principle makes that real part strictly positive.
+
+Finally, the finite symbol of \eqref{eq:cross-pair-operator} is
+$vA+C$. It cannot vanish for $v,w\in\RHP$: a product of two numbers
+in $\RHP$ cannot be negative real. The finite-box symbol theorem
+\cite[Theorem~3.1]{BB2009}, with identity factors for all retained
+variables, proves the operator assertion. The same argument applies to
+the same-weight pair. For $n=0$ the second functional vanishes; for
+$D=0$ parity leaves at most one nonzero scalar weight. These are direct
+evaluation cases.
+\end{proof}
+
+\section{The finite three-kernel theorem}\label{sec:kernels}
+
+We retain the notation $A,B,C$ of Lemma~\ref{lem:pairs}, and put
+\begin{equation}\label{eq:three-kernel}
+ H_{n,p,D}(w,t,u)=tA(w)+C(w)+u\bigl(B(w)+tC(w)\bigr).
+\end{equation}
+The two ranges are proved by different mechanisms: a
+Meixner--Pollaczek transfer for small extraction orders and angular
+inequalities for large extraction orders. In the parametrization of
+the final assertion, the ranges overlap, so together they cover every
+coefficient index.
+
+\begin{theorem}\label{thm:kernel}
+Let $p,D$ be positive integers, $D+1\leq2p$, and $n\geq0$.
+The polynomial $H_{n,p,D}$ is stable in each of the ranges
+\begin{equation}\label{eq:kernel-ranges}
+ n\leq2p-D+1,\qquad\text{or}\qquad
+ n\geq\max(2,D+1-p).
+\end{equation}
+In particular, if $D=p+m-1$ and $1\leq m\leq p/2$ is an integer,
+then $H_{n,p,D}$ is stable for every $n\geq0$.
+\end{theorem}
+
+\subsection{A real-axis criterion}
+A real-axis inequality will be used to prove stability of the mixed
+kernel. We first isolate this criterion before treating the two ranges.
+Let $n\geq1$, $\epsilon=n\bmod2$, and $N=D-\epsilon$. Define real
+polynomials
+\begin{equation}\label{eq:real-rotations}
+ a(x)=i^{-N}A(ix),\quad b(x)=i^{-N}B(ix),\quad
+ c(x)=i^{-(N-1)}C(ix),\qquad \Delta(x)=a(x)b(x)+c(x)^2.
+\end{equation}
+The notation specifies phases even when $N=0$.
+
+\begin{lemma}\label{lem:turan-bridge}
+Under the hypotheses of Lemma~\ref{lem:pairs}, the polynomial
+$H_{n,p,D}$ is stable if and only if $\Delta(x)\geq0$ for every
+$x\in\RR$.
+\end{lemma}
+
+\begin{proof}
+Set $\alpha=A/C$, $\beta=B/C$; both are positive real. For fixed
+$t\in\RHP$ the rational function
+\[
+ F_t(w)=\frac{t\alpha(w)+1}{t+\beta(w)}
+\]
+is analytic in $\RHP$, and a zero of $H$ would require $u=-F_t(w)$.
+At a regular imaginary-axis point write
+$\alpha(ix)=i\alpha_0(x)$, $\beta(ix)=i\beta_0(x)$, where
+$\alpha_0=a/c$, $\beta_0=b/c$. Direct calculation gives
+\begin{equation}\label{eq:boundary-fraction}
+ \Rea F_t(ix)=
+ \frac{\Rea t\,[1+\alpha_0(x)\beta_0(x)]}{|t+i\beta_0(x)|^2}.
+\end{equation}
+Thus a negative value of $\Delta$ gives a negative boundary value at
+a regular nearby point, then a negative value in $\RHP$ by
+continuity, and a zero of $H$ with $u\in\RHP$.
+
+For sufficiency we justify the boundary argument at every pole.
+A real odd rational positive-real function has simple imaginary-axis
+poles with nonnegative real residues. This follows either from
+\eqref{eq:foster} or by approaching a pole from all angles inside
+$\RHP$. At $w_0=ix_0$ write the principal parts of $\alpha,\beta$
+as $r/(w-w_0),s/(w-w_0)$ with $r,s\geq0$.
+If $s>0$, the singularity of $F_t$ is removable, with limit
+$(r/s)t$. If $r=s=0$, the denominator is nonzero at $w_0$.
+In the only remaining case $r>0,s=0$, write
+$\beta(w_0)=i\beta_0$. Since
+$\alpha_0(x)=-r/(x-x_0)+O(1)$, the inequality
+$1+\alpha_0\beta_0(x)\geq0$ on both sides forces $\beta_0=0$.
+The residue of $F_t$ is then $r$, a nonnegative real number.
+Subtract all these principal parts $r/(w-w_0)$. The resulting rational
+function has nonnegative boundary real part and extends continuously
+across every finite boundary point. Each subtracted principal part
+itself has positive real part in $\RHP$ and zero real part on its
+regular boundary.
+
+The behavior at infinity is also explicit. For $n=2k$, $k\geq1$,
+coefficient comparison gives
+\[
+ \alpha(w)\sim\frac{p}{Dk}w,\quad
+ \beta(w)\sim\frac{p+k}{Dk}w,\quad
+ F_t(\infty)=\frac{pt}{p+k}.
+\]
+For $n=2k+1$ the corresponding formulas are
+\[
+ \alpha(w)\sim\frac{Dp}{p+k}w^{-1},\quad
+ \beta(w)\sim Dw^{-1},\quad F_t(\infty)=t^{-1}.
+\]
+Both limits have positive real part. Subtracting the finite boundary
+principal parts does not alter them. The harmonic minimum principle
+on the compactified half-plane proves nonnegative real part for the
+remaining function. Restoring the principal parts preserves that
+inequality, and the strong minimum principle, together with the
+positive limit at infinity, makes it strict. Therefore $u=-F_t(w)$
+cannot belong to $\RHP$. Repeated polynomial factors have caused no
+difficulty: only the reduced rational functions were used.
+\end{proof}
+
+\subsection{Small extraction orders: a Meixner--Pollaczek transfer}
+Define polynomials $M_j^q$ by
+\begin{equation}\label{eq:meixner-generating}
+ \sum_{j\geq0}M_j^q(s)z^j
+ =(1-z^2)^{-q/2}\exp(s\operatorname{arctanh}z),\qquad M_j^q=0\ (j<0).
+\end{equation}
+They are a classical Meixner--Pollaczek normalization:
+\[
+ M_j^q(s)=i^jP_j^{(q/2)}(s/(2i);\pi/2);
+\]
+see \cite[Eq.~18.23.7]{DLMF}. The parameter shift by $2$ is the usual
+shift by $1$ of the Meixner--Pollaczek parameter; related interlacing
+results are discussed in \cite{JJ2026}. We give the estimates needed
+for the present three-term combination.
+
+\begin{lemma}\label{lem:mother}
+For an integer $n\geq0$ and a real $q\geq n-1$, put
+$A_0=M_n^q$, $B_0=M_n^{q+2}$, $C_0=M_{n-1}^{q+2}$.
+Then $tA_0+C_0+u(B_0+tC_0)$ is stable in $s,t,u$.
+\end{lemma}
+
+\begin{proof}
+For $n=0$ the polynomial is $t+u$. For $n=1$ it is
+$s(t+u)+1+tu$, and
+\[
+ \Rea\frac{1+tu}{t+u}
+ =\frac{\Rea t(1+|u|^2)+\Rea u(1+|t|^2)}{|t+u|^2}>0.
+\]
+Suppose $n\geq2$, so $q\geq1$. Differentiating
+\eqref{eq:meixner-generating} and shifting its parameter gives
+\begin{equation}\label{eq:mother-contiguity}
+ nB_0=sC_0+(q+n)M_{n-2}^{q+2},\qquad
+ A_0=\frac{qB_0+sC_0}{q+n}.
+\end{equation}
+The monic rotated sequence $J_j(x)=j!i^{-j}M_j^{q+2}(ix)$ satisfies
+\[
+ J_0=1,\quad J_1=x,\quad
+ J_j=xJ_{j-1}-(j-1)(q+j)J_{j-2}.
+\]
+Its Jacobi matrix has off-diagonal entries
+$\sqrt{j(q+j+1)}$, $1\leq j<n$. The positive recurrence proves
+simple real zeros and strict interlacing of $J_n,J_{n-1}$.
+The unrotated recurrence also gives a continued fraction built from
+positive multiples of $s$ and reciprocals of positive-real functions.
+Hence $B_0/C_0$ is positive real. Equation~\eqref{eq:mother-contiguity}
+then proves the same for $A_0/C_0$.
+
+Every row sum of the $J_n$ matrix is strictly less than
+$2\sqrt{(n-1)(q+n)}$, since its largest off-diagonal entry cannot occur
+twice in a row. Thus all zeros of $J_n$ and its principal
+$J_{n-1}$ matrix lie strictly within
+\[
+ |x|<2\sqrt{(n-1)(q+n)}\leq L_0:=2\sqrt{q(q+n)}.
+\]
+With rotations $a_0=i^{-n}A_0(ix)$,
+$b_0=i^{-n}B_0(ix)$, $c_0=i^{-(n-1)}C_0(ix)$,
+\eqref{eq:mother-contiguity} gives
+\[
+ a_0b_0+c_0^2
+ =\frac{qb_0^2+xb_0c_0+(q+n)c_0^2}{q+n}.
+\]
+The quadratic form is positive definite for $|x|<L_0$.
+At and beyond $L_0$, the zero enclosure and the degree parities give
+$xb_0c_0>0$. The consecutive polynomials $J_n$ and $J_{n-1}$ have no
+common zero, so the
+displayed expression is strictly positive everywhere, including the
+endpoints $\pm L_0$.
+
+The scalar argument of Lemma~\ref{lem:turan-bridge} now applies.
+More explicitly, $(tA_0/C_0+1)/(t+B_0/C_0)$ has positive boundary
+real part by the displayed quadratic form. At a zero of $C_0$, its
+singularity is removable with value $qt/(q+n)$ by
+\eqref{eq:mother-contiguity}; at infinity its limit is $t$.
+The minimum principle proves positivity in $\RHP$ and completes the
+proof. The strict row-sum estimate also covers $q=n-1$.
+\end{proof}
+
+To prove the small-index range, we transfer the stable
+Meixner--Pollaczek combination of Lemma~\ref{lem:mother} to the
+finite kernel. The transfer is given by the following differential
+operator. For $D\geq1$ let
+\begin{equation}\label{eq:finite-transfer}
+ \mathcal D_D=(1-w^2)\partial_w+Dw,\qquad
+ \Psi_Df=f(\mathcal D_D)w^D.
+\end{equation}
+This finite transfer preserves stability with other variables retained.
+Indeed, fix those variables in $\RHP$ and factor
+$f(s)=c\prod_j(s+\zeta_j)$, $\Rea\zeta_j\geq0$.
+If a stable polynomial $g$ of degree $k\leq D$ has roots $-a_j$, then
+\begin{equation}\label{eq:transfer-log-derivative}
+ \frac{\mathcal D_Dg}{g}
+ =\sum_{j=1}^k\frac{1+a_jw}{w+a_j}+(D-k)w,
+\end{equation}
+and
+\[
+ \Rea\frac{1+aw}{w+a}
+ =\frac{\Rea w(1+|a|^2)+\Rea a(1+|w|^2)}{|w+a|^2}>0.
+\]
+For $k=0$ the term $Dw$ is strict. Thus every
+$\mathcal D_D+\zeta_j$ maps $g$ to a nonzero stable polynomial.
+The top coefficient cancels at $k=D$; otherwise the degree increases
+by at most one. All intermediate degrees therefore remain at most
+$D$. This proves the joint assertion pointwise in the retained
+variables.
+The exact flow identity is
+\[
+ e^{\operatorname{arctanh}(z)\mathcal D_D}w^D
+ =\frac{(w+z)^D}{(1-z^2)^{D/2}}.
+\]
+It follows, by \eqref{eq:meixner-generating}, that
+\begin{equation}\label{eq:transfer-coefficients}
+ \Psi_DM_j^q=[z^j](1-z^2)^{-(q+D)/2}(w+z)^D.
+\end{equation}
+Apply $\Psi_D$ to Lemma~\ref{lem:mother} with $q=2p-D$.
+Equation~\eqref{eq:transfer-coefficients} gives exactly
+$H_{n,p,D}$, proving the first range of
+\eqref{eq:kernel-ranges}.
+
+\subsection{Large extraction orders: angular inequalities}
+We now prove the second range of \eqref{eq:kernel-ranges}.
+Assume $n\geq2$ and introduce
+\begin{equation}\label{eq:barrier-parameters}
+ M=2p,\quad L=D+1,\quad e=M-L\geq0,\quad
+ h=n+e,\quad g=1+x^2.
+\end{equation}
+The lower bound $n\geq D+1-p$ is precisely $h\geq p=M/2$.
+The real rotations in \eqref{eq:real-rotations} satisfy
+\begin{align}\label{eq:barrier-ode}
+ xa'&=Mb-(h+1)a,\notag\\
+ gb'&=-(h+1)a/x+(M/x+Dx)b+Dc,\\
+ gc'&=-(h+1)a+(e+1)b+Dxc.\notag
+\end{align}
+These identities follow coefficientwise from
+\[
+ MB=(M+n-D)A+wA',\quad C'=DB-wB',\quad B'-A'=DC-wC'.
+\]
+The system \eqref{eq:barrier-ode} is analytic on every neighborhood of
+$x>0$.
+
+We first establish two inequalities for its particular polynomial
+solution. Put
+\begin{equation}\label{eq:UV}
+ U=M(xb-c)-Lxa,\qquad V=M(b+xc)-ea.
+\end{equation}
+For $T_j=L_{j,p}(z+w)^L$, write
+$t_j(x)=i^{-(L-(j\bmod2))}T_j(ix)$. Coefficient comparison gives
+\begin{equation}\label{eq:angular-coefficients}
+ t_n=U/h,\quad t_n'=La,\quad
+ t_{n+1}=(-1)^\epsilon V/(n+1),\quad
+ V'=L(a'+Mc).
+\end{equation}
+For example, the first identity before rotation is
+$(n+e)T_n=M(wB+C)-LwA$; the second is differentiation.
+The last two identities follow by the same coefficient comparison.
+Their possible constant term is checked at $w=0$: for
+$j=(n-D)/2\geq0$ it reduces to
+$M(p+1)_j/j!-e(p)_j/j!=(n+1)(p)_j/j!$; otherwise it vanishes
+by support or parity.
+
+Define angular functions by
+\begin{equation}\label{eq:angular-generating}
+ \sum_{j\geq0}F_j(\theta)z^j
+ =(1+z^2)^{-e/2}\cos(\theta+\arctan z)^L
+ =\frac{(\cos\theta-z\sin\theta)^L}{(1+z^2)^p}.
+\end{equation}
+The polynomials $P_j^{(e)}$ determined by
+\[
+ P_0^{(e)}=1,\quad P_1^{(e)}=s,\quad
+ P_{j+1}^{(e)}=sP_j^{(e)}-j(j+e-1)P_{j-1}^{(e)}
+\]
+satisfy $F_j=P_j^{(e)}(\partial_\theta)\cos^L\theta/j!$.
+For $e>0$ the positive three-term recurrence proves that consecutive
+$P_j^{(e)}$ interlace and every real pencil they span is real-rooted.
+For $e=0$, each $P_j^{(0)}$, $j\geq1$, has a factor $s$; after
+removing it the recurrence has positive coefficients, so the same
+weak interlacing assertion holds, including the common zero.
+
+The differential and limiting step depends on the orientation of the
+Wronskian, which we now make explicit. If $f$ is real-rooted and $r$ is real-rooted,
+then $r(\partial)f$ is real-rooted or zero: factor $r$ into real
+first-order factors and apply Rolle's theorem or the logarithmic
+derivative at each step. Applying this to every pencil in
+$P_j^{(e)},P_{j+1}^{(e)}$ shows that the two resulting polynomials
+interlace. For a polynomial $f$ of sufficiently large degree, the sign
+of their Wronskian is determined by their leading terms, which come
+from the \emph{lowest} operator terms. For $e>0$, $P_{2k}^{(e)}$ has
+constant term of sign $(-1)^k$, and $P_{2k+1}^{(e)}$ has linear term
+of that sign. Hence the Wronskian in the order
+$(P_j(\partial)f)'P_{j+1}(\partial)f-
+ P_j(\partial)f(P_{j+1}(\partial)f)'$ is nonnegative.
+For $e=0$, an odd $P_{2k+1}^{(0)}$ has lowest degree one and sign
+$(-1)^k$, while $P_{2k+2}^{(0)}$ has lowest degree two with the same
+sign. An even $P_{2k}^{(0)}$, $k\geq1$, has lowest degree two with
+sign $(-1)^{k-1}$, followed by a linear lowest term of sign $(-1)^k$
+in $P_{2k+1}^{(0)}$. These give the same Wronskian orientation;
+$j=0$ is the ordinary Laguerre inequality.
+
+The canonical product for $\cos\theta$ is a locally uniform limit of
+real-rooted polynomials. Applying the preceding facts to their
+$L$th powers and passing to derivatives proves that each $F_j$ is a
+real entire function in the Laguerre--P\'olya class and that
+\begin{equation}\label{eq:angular-W}
+ W_j:=F_j'F_{j+1}-F_jF_{j+1}'\geq0.
+\end{equation}
+None is identically zero: its extreme Fourier coefficient is multiplied
+by $P_j^{(e)}(iL)$, which cannot vanish because that polynomial has
+only real zeros and $L>0$. Differentiating
+\eqref{eq:angular-generating} gives
+\[
+ F_n'=(n+1)F_{n+1}+(h-1)F_{n-1},
+\]
+and therefore
+\begin{equation}\label{eq:angular-laguerre}
+ (n+1)W_n=F_n'^2-F_nF_n''+(h-1)W_{n-1}.
+\end{equation}
+Both terms on the right are nonnegative, the first by the Laguerre
+inequality, itself a limit of the elementary polynomial inequality.
+
+Set $x=-\cot\theta$. The exact phase is
+\[
+ F_n(\theta)=(-1)^{L+\lfloor n/2\rfloor}
+                 \sin^L\theta\,t_n(x),\qquad dx/d\theta=g.
+\]
+Together with the $(-1)^\epsilon$ in
+\eqref{eq:angular-coefficients}, this gives the same common phase for
+the real factors $U/h$ and $V/(n+1)$. Define
+\begin{align}\label{eq:SQ}
+ S&=haV-U(a'+Mc),\notag\\
+ E&=h^2gLa^2-hgUa'-2hxUa+U^2,\qquad Q=hS-E.
+\end{align}
+Direct differentiation, retaining that common phase, gives
+\[
+ \frac{W_n}{\sin^{2L}\theta\,g}
+ =\frac{LS}{h(n+1)},\qquad
+ \frac{F_n'^2-F_nF_n''}{\sin^{2L}\theta\,g}
+ =\frac{LE}{h^2}.
+\]
+Consequently \eqref{eq:angular-W} and
+\eqref{eq:angular-laguerre} imply
+\begin{equation}\label{eq:SQ-positive}
+ S\geq0,\qquad Q\geq0\qquad(x\in\RR).
+\end{equation}
+The values omitted by $\sin\theta=0$ are immaterial to the polynomial
+identities, or follow by continuity. Substituting the first equation
+of \eqref{eq:barrier-ode} into $Q$ simplifies it to
+\begin{equation}\label{eq:Q-expanded}
+ \begin{split}
+ Q={}&Mh^2g\,ab+M^2(h-1)(xb-c)^2
+    -Mx\mathcal A\,a(xb-c)\\
+ &-[Mh^2+L(h+L)x^2]a^2,\qquad
+ \mathcal A=2h^2+L(h-2)-h.
+ \end{split}
+\end{equation}
+All these identities are polynomial identities after the displayed
+ODE substitutions; in particular the $x^2a^2$ coefficient retains
+$L(h+L)$.
+
+\subsection{A sign relation and the first-zero argument}
+The ratios $a/c$ and $b/c$ are nonconstant real rational Pick
+functions: they map the upper half-plane into itself. This is the
+rotation of Lemma~\ref{lem:pairs}. Such a function has simple real
+poles with negative residues and has strictly positive derivative at
+regular real points unless it is constant. The same statements apply
+to its negative reciprocal.
+
+There are no common positive zeros of $a,c$ or of $b,c$. Indeed, at
+$a=c=0$, \eqref{eq:SQ} and \eqref{eq:barrier-ode} give
+$S=-M^2b^2$, so $b=0$. At $b=c=0$,
+\eqref{eq:Q-expanded} gives
+$Q=-[Mh^2+L(h+L)x^2]a^2$, so $a=0$. Either conclusion contradicts
+uniqueness for the analytic linear system
+\eqref{eq:barrier-ode}, since its polynomial solution is not zero.
+The Pick properties and their negative reciprocals now show that all
+positive zeros of $a,b,c$ are simple.
+
+Remove the complete power at zero and write $a=x^jP(x^2)$.
+All zeros $\lambda_1<\cdots<\lambda_r$ of $P$ are positive and
+simple. The first equation of \eqref{eq:barrier-ode} gives
+\[
+ b=\frac{x^j}{M}\bigl((h+1+j)P(y)+2yP'(y)\bigr),\qquad y=x^2.
+\]
+The ratio of the bracket to $P$ is
+$(h+1+j)+2\sum_i y/(y-\lambda_i)$, strictly decreasing between its
+poles. Its positive zeros $q_i$ satisfy
+\[
+ 0=q_0<q_1<\lambda_1<q_2<\lambda_2<\cdots<q_r<\lambda_r,
+\]
+where only $0<q_1<\lambda_1$ is intended at the first interval.
+Thus $ab<0$ exactly when $\sqrt{q_i}<x<\sqrt{\lambda_i}$.
+There is no zero of $c$ inside such an interval: the negative residues
+of $a/c$ and $b/c$ at such a pole would force $a,b$ to have the same
+sign. At its right endpoint, $a=0$, the first ODE gives $Mb=xa'$.
+The Pick derivative of $a/c$ gives $a'c>0$, so $bc>0$ there and
+throughout the interval. We have proved the specific source order
+\begin{equation}\label{eq:source-order}
+ ab<0\quad\Longrightarrow\quad bc>0\qquad(x>0).
+\end{equation}
+If $P$ is constant, there are no such intervals and the implication
+is vacuous.
+
+Suppose now that $\Delta=c^2+ab$ vanishes at $x>0$.
+The common-zero exclusions show $c\ne0$. By
+\eqref{eq:source-order}, division of the state by its nonzero value of
+$b$ puts it in the form
+\begin{equation}\label{eq:null-state}
+ b=1,\qquad a=-r^2,\qquad c=r,\qquad r>0.
+\end{equation}
+This is a constant rescaling at the point under consideration; every
+quadratic inequality and the derivative of $\Delta$ are multiplied
+by its positive square. At this state
+\[
+ V=M(1+xr)+er^2>0,\qquad
+ a'+Mc=[M+(h+1)r^2]/x+Mr>0.
+\]
+The inequality $S\geq0$ forces $U<0$, hence
+\begin{equation}\label{eq:null-x-bound}
+ x<\frac{r}{1+(L/M)r^2}<r.
+\end{equation}
+Since $h\geq2$, $\mathcal A>0$. In
+\eqref{eq:Q-expanded} the cross term is strictly negative at
+\eqref{eq:null-state}. Dropping only additional nonpositive terms
+from $Q\geq0$ gives
+\[
+ M(h-1)(r-x)^2>h^2r^2(1+r^2).
+\]
+Write $R=r^2$ and $v=x/r$. Since $M\leq2h$, this implies
+\begin{equation}\label{eq:null-quantitative}
+ 0<R<1,\qquad
+ 0<v<1-\sqrt{(1+R)/2}\leq(1-R)/2.
+\end{equation}
+The last inequality follows by squaring
+$\sqrt{(1+R)/2}\geq(1+R)/2$ for $0<R<1$.
+
+Finally the ODE gives the following exact derivative at the normalized
+null state:
+\begin{align}\label{eq:null-derivative}
+ xg\Delta'={}&M\bigl((1+R)x^2-r^3x+1-R\bigr)\notag\\
+ &+n\bigl(-R^2+2r^3x+Rx^2+R\bigr)\\
+ &+(e+1)\bigl(-R^2+3r^3x+R+2rx\bigr).\notag
+\end{align}
+The last two brackets are strictly positive by $0<R<1$.
+For the first, \eqref{eq:null-quantitative} yields
+$r^3x=R^2v<R^2(1-R)/2$, so it exceeds
+$(1-R)(1-R^2/2)>0$. Therefore every hypothetical positive zero of
+$\Delta$ has $\Delta'>0$.
+On the other hand, the lowest nonzero terms of $a,b$ have the same
+sign: $A,B$ have identical positive coefficient support and were
+rotated by the same phase. Hence $\Delta>0$ sufficiently near zero on
+the right. Its first positive zero, if one existed, would have
+derivative at most zero. This contradiction proves $\Delta>0$ for
+$x>0$. The polynomial is even, and continuity gives
+$\Delta\geq0$ also at $x=0$. Lemma~\ref{lem:turan-bridge} proves the
+second range of \eqref{eq:kernel-ranges}.
+
+\begin{proof}[Completion of Theorem~\ref{thm:kernel}]
+The two range arguments cover $n\geq2$ as stated. At $n=0$,
+$H=w^D(t+u)$. At $n=1$,
+\[
+ A=B=Dw^{D-1},\quad C=w^D,\quad
+ \Delta=x^{2D-2}(D^2+x^2)\geq0,
+\]
+so the same bridge applies. If a degree-zero endpoint is required,
+even $n$ gives $H=tA+uB$ with positive scalar $A,B$, while odd $n$
+gives $H=C(1+ut)$ with $C>0$; both are stable.
+For $D=p+m-1$, the small-index bound is $n\leq p-m+2$, and the
+large-index bound is $n\geq\max(2,m)$. Because $m\leq p/2$, these
+integer intervals overlap. This proves the all-index assertion.
+\end{proof}
+
+\section{Trees, forests, and the correlated source}\label{sec:sources}
+
+We first derive the coefficient identity that connects the tree
+statistics to the finite kernel. All series in this section are formal
+power series; the weights $(1-z^2)^{-p}$ will only be used for
+coefficient extraction.
+
+\subsection{The generating function and a single label}
+Let $u,v,w$ mark, respectively, even-degree vertices at even levels,
+even-degree vertices at odd levels, and odd-degree vertices. The
+single-label series are the unique solution
+\begin{equation}\label{eq:quadratic-resolvent}
+ U=u+tVW,\qquad V=v+tUW,\qquad W=w+tUV
+\end{equation}
+with constant terms $u,v,w$. We recall why these series give the
+required model. This is the specialization of the four-statistic
+construction of Lin and Ma~\cite[Section~3.2]{LM2025}. If $U$ and $V$
+are the series for an even-level and an odd-level root, the ordered
+sequence of its children gives
+\[
+ U=\frac{u+twV}{1-t^2V^2},\qquad
+ V=\frac{v+twU}{1-t^2U^2}.
+\]
+The even number of children includes zero, so a leaf contributes $u$
+or $v$, as required. Setting $W=w+tUV$ turns these two equations into
+\eqref{eq:quadratic-resolvent}. The series replacing the weight of an
+odd-degree vertex at an even level is
+\[
+ \frac{w+tuV}{1-t^2V^2}=w+tUV=W;
+\]
+the odd-level expression is the same. This verifies all three
+replacement weights, rather than only the two even-degree weights.
+
+Delete all vertices with label $2$ from a two-label tree. The remaining
+tree has labels $0,1^a$. At every retained vertex, the deleted branches
+form a final ordered block of children: the sibling condition is what
+makes the block final. The path condition ensures that each deleted
+branch contains only label $2$. Conversely these blocks can be
+attached uniquely. The resulting two-label series is therefore
+\begin{equation}\label{eq:two-label-composition}
+ [s^a t^b]U_s(U_t,V_t,W_t),
+\end{equation}
+where $U_s$ solves \eqref{eq:quadratic-resolvent} in $s$. Thus
+\eqref{eq:two-label-composition} is the original tree enumerator,
+including the root weight. The generating function itself and the
+maximal-label attachment construction are due to Lin and Ma; the
+coefficient reduction below is needed to retain its correlated weights.
+
+Write $a=2A+\alpha$, with $\alpha\in\{0,1\}$. Define
+\begin{equation}\label{eq:side-source}
+\begin{array}{c|cc}
+ &P(x)&f(x)\\ \hline
+ \alpha=0&2T_A(1+x/2)&2P'(x)/a\\[2pt]
+ \alpha=1&U_A(1+x/2)+U_{A-1}(1+x/2)&(P(x)+2xP'(x))/a.
+\end{array}
+\end{equation}
+Here $T_A,U_A$ are Chebyshev polynomials and $U_{-1}=0$. The even
+case has $A\ge1$. When $a=1$, both $P$ and $f$ are $1$. In general
+$\deg P=A$, $\deg f=A+\alpha-1$, and all their coefficients through
+these degrees are positive. Their nonconstant zeros are strictly
+negative. These assertions follow either from the trigonometric
+formulas for Chebyshev polynomials or from the following coefficients,
+where $f_h=[x^h]f(x)$ and $P_j=[x^j]P(x)$:
+\begin{equation}\label{eq:source-coefficients}
+\begin{array}{c|cc}
+ &f_h&P_j/a\\ \hline
+ \alpha=0&\displaystyle\binom{A+h}{A-h-1}
+ &\displaystyle\frac{(A+j-1)!}{(A-j)!(2j)!}\\[5pt]
+ \alpha=1&\displaystyle\binom{A+h}{A-h}
+ &\displaystyle\frac{(A+j)!}{(A-j)!(2j+1)!}.
+\end{array}
+\end{equation}
+The roots of $P$ are affine images of the appropriate cosine nodes;
+those of $f$ follow from $U_{A-1}$ in the even case and
+$U_A-U_{A-1}$ in the odd case. These standard identities can also be
+obtained from the Chebyshev recurrence; see \cite[Chapter~18]{DLMF}.
+
+The single-label coefficient is
+\begin{equation}\label{eq:core-source}
+ [s^a]U_s(u,v,w)=\frac{u^{1-\alpha}(vw)^\alpha}{a}
+ [x^A]f(u^2x)P(v^2x)P(w^2x).
+\end{equation}
+For completeness, one coefficient derivation is as follows. In a
+three-type full binary tree for \eqref{eq:quadratic-resolvent}, types
+$0,1,2$ correspond to $U,V,W$, respectively. An internal vertex of one
+type has one child of each other type; the child types specify their
+two positions, with no additional ordering choice. If the
+internal type counts are $(r_0,r_1,r_2)$ and $a=r_0+r_1+r_2>0$, its
+coefficient, for a root of type $0$, is
+\begin{equation}\label{eq:binary-count}
+ \frac{r_0a}{(r_1+r_2+1)(r_0+r_2)(r_0+r_1)}
+ \binom{r_1+r_2+1}{r_0}
+ \binom{r_0+r_2}{r_1}\binom{r_0+r_1}{r_2}.
+\end{equation}
+It is zero if $r_0=0$. To obtain this formula, set
+$F_j=1+z_jF_kF_l$, and apply multivariate Lagrange inversion to $F_0$.
+The determinant multiplying
+$(1+x_0)^{r_1+r_2+1}(1+x_1)^{r_0+r_2}(1+x_2)^{r_0+r_1}$ is
+\[
+ 1-\sum_{j<k}\frac{x_jx_k}{(1+x_j)(1+x_k)}
+   -\frac{2x_0x_1x_2}{(1+x_0)(1+x_1)(1+x_2)}.
+\]
+On taking coefficients, its numerator over the three binomial upper
+indices is $r_0(r_0+r_1+r_2)$. This gives
+\eqref{eq:binary-count}, with ordinary binomials enforcing the
+nonnegative leaf counts. The leaf exponents are
+$(a+1-2r_0,a-2r_1,a-2r_2)$. Substituting
+$r_0=A+\alpha-h$, $r_1=A-j$, $r_2=A-k$, where $h+j+k=A$,
+and cancelling factorials gives exactly
+$a^{-1}f_hP_jP_k$ from \eqref{eq:source-coefficients}.
+This proves \eqref{eq:core-source}, including $a=1$.
+
+\subsection{A residue computation for a forest}
+Put $n=a+b$, $\epsilon=n\bmod2$, and
+\begin{equation}\label{eq:physical-parameters}
+ d=\lfloor n/2\rfloor-i,\quad R=d+\epsilon,\quad
+ \beta=2i+1-\epsilon,\quad
+ t_0=\lfloor(\alpha+b)/2\rfloor,\quad
+ \delta=t_0+\epsilon-\alpha.
+\end{equation}
+In the full binary interpretation of \eqref{eq:two-label-composition},
+there are $n$ internal vertices. Its leaf exponents have the same
+parities as in the single-label case. The original slice is consequently
+\begin{equation}\label{eq:leaf-slice}
+ [u^\beta s^at^b]U_s(U_t,V_t,W_t)
+   =(vw)^\epsilon\sum_{q=0}^{d}q_qv^{2q}w^{2(d-q)},
+ \qquad Q_{a,b,i}(x)=\sum_{q=0}^{d}q_qx^q.
+\end{equation}
+Here and below an impossible coefficient is zero. In particular $d<0$
+is impossible, and $R=0$ is impossible because the root of a nonempty
+binary tree is internal and of type $0$. Thus a nonzero slice has
+$d\ge0$ and $R\ge1$. Its other internal counts $r_1,r_2$ satisfy
+$r_1+r_2=n-R=d+2i$ and $r_1,r_2\le\lfloor n/2\rfloor$;
+hence both are at least $i$.
+
+We compute the forest attached to one core monomial in
+\eqref{eq:core-source}. Let its exponents be
+\[
+ \ell_0=2h+1-\alpha,\qquad
+ \ell_1=2j+\alpha,\qquad \ell_2=2k+\alpha,
+ \qquad h+j+k=A.
+\]
+In \eqref{eq:quadratic-resolvent} eliminate $V_t,W_t$ using $z=tU_t$.
+With
+\begin{equation}\label{eq:forest-coordinates}
+ a_z=v+zw,\quad b_z=w+zv,\quad N=a_zb_z,\quad g=1-z^2,
+\end{equation}
+we obtain
+\begin{equation}\label{eq:forest-inverse}
+ V_t=a_z/g,\quad W_t=b_z/g,\quad
+ u=z/t-tN/g^2.
+\end{equation}
+Define
+\begin{equation}\label{eq:forest-J}
+ J=1-zN'/N-4z^2/g.
+\end{equation}
+For $\beta\ge1$, a formal residue change in $u$ gives
+\begin{align}\label{eq:forest-residue}
+ &[u^\beta t^b]U_t^{\ell_0}V_t^{\ell_1}W_t^{\ell_2}\\
+ &=[z^{C-h}]\frac{N^l a_z^{\ell_1}b_z^{\ell_2}}
+                         {g^{2l+\ell_1+\ell_2}}
+ \left\{\binom{\beta+l-1}{l}
+             +\binom{\beta+l-1}{l-1}J\right\},\notag\\[-2pt]
+ &\hspace{30mm}l=h+\delta-i,\qquad C=t_0+i.\notag
+\end{align}
+The right side is zero when $l<0$. Here is an explicit verification
+of the coefficient and the Jacobian. In the residue for $[u^\beta]$,
+\[
+ u^{-\beta-1}=(z/t)^{-\beta-1}
+  \sum_{l\ge0}\binom{\beta+l}{l}
+             t^{2l}N^lz^{-l}g^{-2l},\qquad
+ du=t^{-1}\bigl(1-t^2(N/g^2)'\bigr)\,dz.
+\]
+The first part of $du$ selects
+$l=(b-\beta+\ell_0)/2=h+\delta-i$. The second part selects $l-1$,
+and, after restoring the common coefficient $[z^{C-h}]$, multiplies
+by $zN'/N+4z^2/g$. Pascal's identity then gives
+\eqref{eq:forest-residue}. This computation takes place in formal
+Laurent series over the rational function field in $v,w$; it is valid
+$t$-adically because $U_t=u+O(t)$. Substitution $z=tU_t$ merely
+reindexes the two extracted powers. Since the starting forest
+coefficient is a polynomial, identities obtained this way extend to
+all $v,w$ after clearing the displayed denominators.
+
+\subsection{Compression and the exact scalar numerator}
+Assume first that $\beta\ge1$. Set
+\begin{equation}\label{eq:compression-parameters}
+ \begin{aligned}
+ c_0&=t_0+i-\alpha,&
+ r&=\max(0,i-\delta),& K&=A-r,& s&=i-r,\\
+ c&=C-r,&\gamma&=\max(\delta-i,0),&
+ \kappa&=\gamma+\alpha,&p&=2(K+\kappa).
+ \end{aligned}
+\end{equation}
+In particular $c_0\ge0$. The two binomials in
+\eqref{eq:forest-residue} compress $f$ to
+\begin{equation}\label{eq:compressed-source}
+ \widehat f(x)=\sum_h\binom{c_0+h}{\beta-1}f_hx^h=x^r\phi(x),
+ \qquad
+ \phi_\ell=\binom{c_0+r+\ell}{\beta-1}f_{r+\ell}.
+\end{equation}
+Every coefficient of $f$ through its degree is positive. Thus $r$ is
+exactly the zero order of $\widehat f$, $\phi(0)>0$, and
+\begin{equation}\label{eq:source-bounds}
+ \begin{gathered}
+ \deg\phi=m=K+\alpha-1,\qquad
+ K\ge1-\alpha,\qquad \kappa\ge\alpha,\\
+ c=\min(t_0+i,b),\qquad K+\kappa=R,\qquad
+ \beta=c-\kappa+2r+1.
+ \end{gathered}
+\end{equation}
+To check these identities without a case hidden at equality, use
+$i\le\delta$: $r=0$, $c=t_0+i$, $\gamma=\delta-i$; and
+$i\ge\delta$: $r=i-\delta$, $c=t_0+\delta=b$,
+$\gamma=0$. Also $R\ge1$ implies $r\le\deg f$.
+
+The polynomial $\phi$ has only strictly negative zeros. Indeed
+\[
+ \frac1{(\beta-1)!}\left(\frac d{dx}\right)^{\beta-1}
+       (x^{c_0}f(x))=x^{\delta-i}\widehat f(x).
+\]
+Differentiation preserves real nonpositive zeros, and the exact zero
+order just computed removes all zeros at zero. Negative powers in
+this displayed identity mean a cancelled common monomial, not a
+stability assertion about a Laurent polynomial. The other binomial
+in \eqref{eq:forest-residue} gives the inseparable companion
+\begin{equation}\label{eq:Euler-pair}
+ \sum_h\binom{c_0+h}{\beta}f_hx^h
+      =x^r\frac{(\gamma+\theta_x)\phi(x)}{\beta},
+ \qquad \theta_x=x\partial_x.
+\end{equation}
+This follows coefficient by coefficient from the ratio $l/\beta$ of
+the two binomials, with $l=\gamma+\ell$ after $h=r+\ell$.
+
+Define the homogeneous source of degree $K$
+\begin{equation}\label{eq:homogeneous-source}
+ F(U,V,W)=[x^K]\phi(Wx)P(2Ux)P(2Vx).
+\end{equation}
+It has nonnegative coefficients, positive pure $U$ and $V$
+coefficients, and $W$-degree $m$. It is stable: factor the three
+negative-rooted polynomials into factors $1+\eta Ux$,
+$1+\eta Vx$, $1+\eta Wx$, where $\eta>0$. Such factors are jointly
+stable in the right half-planes, and coefficient extraction preserves
+stability or gives zero. The positive coefficients exclude zero.
+For $K=0$ the source is a positive constant. Crucially, the two side
+factors in \eqref{eq:homogeneous-source} remain the original degree-$A$
+polynomial $P$.
+
+Set $v=\rho,w=1$ in \eqref{eq:forest-coordinates}, and introduce an
+independent additive marker $\omega$:
+\begin{equation}\label{eq:G-H-J}
+ \begin{split}
+ G(z,\omega)&=F((\rho+z)^2,(1+\rho z)^2,2(z+\omega)N),\\
+ H(z)&=N^\kappa G(z,0),\\
+ J_0(z)&=N^{\kappa-1}\{\gamma G(z,0)+zG_\omega(z,0)\}.
+ \end{split}
+\end{equation}
+When $\kappa=0$, $\gamma=\alpha=0$ and every term of $G_\omega$
+contains $N$; hence $J_0$ is still a polynomial. Summing
+\eqref{eq:forest-residue}, with \eqref{eq:compressed-source} and
+\eqref{eq:Euler-pair}, proves the exact identity
+\begin{equation}\label{eq:Y-raw}
+ \begin{split}
+ Y(\rho)&=\beta L_{c,p}H
+             +\rho L_{c,p-1}J_0-4L_{c-2,p+1}(NJ_0)\\
+ &=a\beta2^K\rho^\epsilon Q_{a,b,i}(\rho^2).
+ \end{split}
+\end{equation}
+Here $L_{c,p}$ is \eqref{eq:functional}. To verify every normalization,
+a source monomial $\phi_\ell P_jP_k$ with $j+k+\ell=K$
+contributes to $G(z,0)$ the term
+\[
+ 2^K\phi_\ell P_jP_kz^\ell
+       N^\ell(\rho+z)^{2j}(1+\rho z)^{2k}.
+\]
+The denominator in \eqref{eq:forest-residue} has exponent
+$2(A+\delta-i+\alpha)=p$, and its numerator has the common
+factor $N^\kappa$. The companion multiplies this term by
+$(\gamma+\ell)/\beta$. Finally
+\[
+ JN=\rho g-4z^2N/g,
+\]
+which gives exactly the three terms of \eqref{eq:Y-raw}.
+The factor $a^{-1}$ comes from \eqref{eq:core-source}, $2^{-K}$
+from \eqref{eq:homogeneous-source}, and $\beta^{-1}$ from the
+companion. The parity factor is $\rho^\epsilon$ in
+\eqref{eq:leaf-slice}. This direct derivation uses neither a square
+root nor an endpoint quotient.
+
+\section{The marked operator and its complete finite symbol}\label{sec:assembly}
+
+\subsection{Transporting the two correlated sources}
+For $p\ge1$ put $D_p=(1-\rho^2)\partial_\rho+p\rho$, and retain
+the polynomials $M_n^q$ from \eqref{eq:meixner-generating}, with
+$M_n^q=0$ for $n<0$. Write $\theta_\lambda=\lambda\partial_\lambda$.
+Define
+\begin{equation}\label{eq:stable-source-pair}
+ h(\rho,\lambda)=\rho^\kappa F(\rho^2,1,2\lambda\rho),\quad
+ j=(\gamma+\theta_\lambda)h/\rho,\quad
+ L=D_ph-(\rho^2+1)j.
+\end{equation}
+These are polynomials, including $\kappa=0$: the marked terms then
+supply the required factor $\rho$. The source pair satisfies
+\begin{equation}\label{eq:hL-stable}
+ h+yL\text{ is jointly stable},\qquad
+ \deg_\rho(h+yL)\le p,\quad\deg_\lambda(h+yL)\le m.
+\end{equation}
+Indeed homogeneity gives
+$h=\rho^{K+\kappa}F(\rho,1/\rho,2\lambda)$, proving stability.
+Euler's identity for $F$ gives
+\begin{equation}\label{eq:L-ratio}
+ \frac Lh=\alpha(\rho+1/\rho)
+       +2\frac{F_U+F_V}{F}(\rho,1/\rho,2\lambda).
+\end{equation}
+Every nonzero logarithmic derivative in the right side has
+nonnegative real part in the right half-planes: fix the other
+variables and factor in that variable, whose zeros have nonpositive
+real part. Thus $1+yL/h$ cannot vanish for $y\in\RHP$. In the
+constant-source boundary $\alpha=1$ supplies the first term; zero
+logarithmic derivatives cause no difficulty. To check the degree
+bound, on a monomial $U^jV^kW^\ell$ of $F$ one has
+\[
+ \frac{L\text{ on that monomial}}{h\text{ on that monomial}}
+       =\frac{2j+\alpha}{\rho}+(2k+\alpha)\rho.
+\]
+When $\kappa\ge1$ the degree is at most $p$. When $\kappa=0$,
+$\alpha=0$, and the potentially excessive top-degree term has $k=0$
+and coefficient zero. This proves the degree bound also on that edge.
+
+The exact flow of $D_p$ is
+\begin{equation}\label{eq:flow}
+ e^{\operatorname{arctanh}(z)D_p}f(\rho)
+   =\frac{(1+\rho z)^p}{g^{p/2}}
+                 f\left(\frac{\rho+z}{1+\rho z}\right).
+\end{equation}
+It follows by differentiating in $\operatorname{arctanh}z$ and
+checking the initial value. In particular, writing
+$h_\ell=[\lambda^\ell]h$, $L_\ell=[\lambda^\ell]L$, the raw
+identity \eqref{eq:Y-raw} becomes
+\begin{equation}\label{eq:Y-Meixner}
+ Y=\sum_{\ell\ge0}\left\{
+ (2r+1-\alpha+2\ell)M_{c-\ell}^{p}(D_p)h_\ell
+ +2(K+\alpha-\ell)M_{c-\ell-2}^{p+2}(D_p)h_\ell
+ +M_{c-\ell-1}^{p+2}(D_p)L_\ell\right\}.
+\end{equation}
+We give the algebra because commuting multiplication by $\rho$ with
+$D_p$ would change the formula. The transport of $H$ uses degree $p$;
+that of $J_0$ uses degree $p-2$ and source $j$. Thus the $\ell$th
+layer of \eqref{eq:Y-raw}, with $n=c-\ell$, is
+\[
+ \beta M_n^p(D_p)h_\ell+
+ \rho M_n^p(D_{p-2})j_\ell
+ -4M_{n-2}^{p+2}(D_p)(\rho j_\ell).
+\]
+The weighted product rule
+$D_{a+b}(fg)=(D_af)g+f(D_bg)$ and
+\[
+ e^{-\operatorname{arctanh}(z)D_2}\rho
+       =\frac{\rho(1+z^2)-(\rho^2+1)z}{g}
+\]
+turn its last two terms into
+\[
+ M_n^{p+2}(D_p)(\rho j_\ell)
+ -M_{n-1}^{p+2}(D_p)((\rho^2+1)j_\ell)
+ -3M_{n-2}^{p+2}(D_p)(\rho j_\ell).
+\]
+Use $\rho j_\ell=(\gamma+\ell)h_\ell$,
+$L_\ell=D_ph_\ell-(\rho^2+1)j_\ell$, and the generating-function
+identities
+\[
+ nM_n^{p+2}(x)=xM_{n-1}^{p+2}(x)+(p+n)M_{n-2}^{p+2}(x),\qquad
+ M_n^p=M_n^{p+2}-M_{n-2}^{p+2}.
+\]
+The coefficient of $M_n^p h_\ell$ is
+$\beta+\gamma+\ell-n=2r+1-\alpha+2\ell$; that of
+$M_{n-2}^{p+2}h_\ell$ is
+$p-2\gamma-2\ell=2(K+\alpha-\ell)$.
+This proves \eqref{eq:Y-Meixner} for all layers, including $n=0,1$
+under the negative-index convention.
+
+\subsection{The complete algebraic symbol}
+We now prove preservation of the complete expression
+\eqref{eq:Y-Meixner}. Put
+$a_0=2r+1-\alpha\ge0$ and $b_0=K+\alpha=m+1$.
+Suppose first that $m\ge1$. By \eqref{eq:source-bounds},
+\[
+ 1\le m\le p/2,\qquad D=p+m-1,
+\]
+so Theorem~\ref{thm:kernel} applies at every coefficient index.
+Let $\rho,u,t_1,\ldots,t_m\in\RHP$, and set
+\[
+ V=\frac{1+\rho u}{\rho+u},\qquad
+ T(z)=\prod_{j=1}^m(1+t_jz),\qquad
+ H_*(z)=(1+Vz)^pT(z),\qquad
+ \Theta=\sum_jt_j\partial_{t_j}.
+\]
+The number $V$ lies in $\RHP$: its Cayley transform is the product
+of the two disk quantities $(\rho-1)/(\rho+1)$ and
+$(u-1)/(u+1)$. The same observation proves joint stability of
+$1+Vz$ and $1+t_jz$. The flow identity gives
+\[
+ M_n^q(D_p)(\rho+u)^p
+   =(\rho+u)^p[z^n]g^{-(p+q)/2}(1+Vz)^p.
+\]
+Consequently the complete marked symbol, after division by
+$(\rho+u)^p$, is $P_0+yP_1$, where
+\begin{equation}\label{eq:full-symbol}
+ P_1=L_{c-1,p+1}H_*,\qquad
+ P_0=(a_0+2\Theta)L_{c,p}H_*
+             +2(b_0-\Theta)L_{c-2,p+1}H_*.
+\end{equation}
+For $H_j=(1+Vz)^p\prod_{k\ne j}(1+t_kz)$, expansion of $\Theta$
+gives the useful exact decomposition
+\begin{align}\label{eq:quotient-decomposition}
+ P_0={}&a_0L_{c,p}H_*+2L_{c-2,p+1}H_*\notag\\
+ &+2\sum_j\{t_jL_{c-1,p}H_j+L_{c-2,p+1}H_j\},\\
+ P_1={}&L_{c-1,p+1}H_j+t_jL_{c-2,p+1}H_j.\notag
+\end{align}
+If $c\ge1$, $P_1$ is stable and nonzero by
+Lemma~\ref{lem:functional}; its positive coefficients show it is not
+the zero polynomial for any extraction order. The ratio of the first
+term of \eqref{eq:quotient-decomposition} to $P_1$ has nonnegative
+real part by the cross-weight assertion of Lemma~\ref{lem:pairs}.
+The applicable degree bound is $p+m+1\le2p$. The ratio of the second
+term has nonnegative real part by the same-weight adjacent assertion,
+using its reciprocal; it is zero if $c<2$.
+
+For each summand use Theorem~\ref{thm:kernel} with $n=c-1$ and
+$\deg_zH_j=D$. Its finite algebraic symbol and the symbol theorem
+\cite[Theorem~3.1]{BB2009}, with the other variables retained, give
+stability or zero of
+\[
+ t_jL_{c-1,p}H_j+L_{c-2,p+1}H_j
+       +y\{L_{c-1,p+1}H_j+t_jL_{c-2,p+1}H_j\}.
+\]
+The expression in braces is $P_1$. Therefore the summand divided by
+$P_1$ has nonnegative real part: a negative real part would allow a
+$y\in\RHP$ making the displayed polynomial zero. Summing all these
+ratios proves $\Rea(P_0/P_1)\ge0$, and hence $P_0+yP_1$ is stable.
+For $c=0$, directly $P_1=0$ and $P_0=a_0$, with the zero case allowed.
+
+To identify the symbol orientation, apply the operator in
+\eqref{eq:Y-Meixner} to
+$(\rho+u)^p(\lambda+v)^m(y+w)$. Its symbol is obtained from
+$(\rho+u)^p(P_0+yP_1)$ by putting all $t_j=1/v$, replacing $y$ by
+$1/w$, and multiplying by $v^mw$. Inversion preserves $\RHP$, so
+this symbol is stable or zero. The finite-box symbol theorem now
+applies to the actual input $h+yL$ in \eqref{eq:hL-stable}. It proves
+that the complete $Y$ is stable or zero; no sum of separately preserved
+marker layers has been used.
+
+If $m=0$, take $T=1$ in \eqref{eq:full-symbol}. There are no summands
+in \eqref{eq:quotient-decomposition}; the cross-weight and same-weight
+pairs alone prove the result. Their degree condition is $p+1\le2p$,
+valid since $p=2R\ge2$. Thus this includes $K=0$, constant $\phi$,
+and vanishing companions. All cases with $\beta\ge1$, including
+$i=0$ when $n$ is even, are covered.
+
+\subsection{The branch \texorpdfstring{$\beta=0$}{beta = 0}}\label{sec:beta-zero}
+The remaining case is $i=0$, $\epsilon=1$. Then
+$c=t_0$, $K=A$, and $\delta=c+1-\alpha\ge1$. Use $\phi=f$ and
+\eqref{eq:homogeneous-source}, without compression. The forest
+residue remains valid with $\beta=0$: now
+$l=h+\delta\ge1$, the first binomial term is zero, and the second is
+one. Thus, with $G=F((\rho+z)^2,(1+\rho z)^2,2zN)$ and
+$p=2(A+c+1)$, the exact identity is
+\begin{equation}\label{eq:beta-zero-raw}
+ Y_0=[z^c]g^{-p}N^{c+1}GJ
+       =a2^A\rho Q_{a,b,0}(\rho^2).
+\end{equation}
+This gives a separate formula rather than dividing by $\beta$.
+
+If $c=0$, \eqref{eq:beta-zero-raw} is
+$Y_0=\rho F(\rho^2,1,0)=\rho^{A+1}F(\rho,1/\rho,0)$,
+which is stable. For $c>0$, an integration by parts in the formal
+coefficient gives
+\begin{equation}\label{eq:beta-zero-differential}
+ Y_0=\frac1c L_{c-1,p+1}
+     \left\{N^cD_{4(A+1)}^{(z)}(NG)\right\},\qquad
+ D_q^{(z)}=(1-z^2)\partial_z+qz.
+\end{equation}
+Indeed put $\Phi=N/g^2$ and $\Psi=NG/g^{2A+2}$. Then
+$Y_0=[z^c]\Phi^c\Psi(1-z\Phi'/\Phi)$, and
+$[z^c]z(\Phi^c\Psi)'=c[z^c]\Phi^c\Psi$ gives
+$Y_0=c^{-1}[z^{c-1}]\Phi^c\Psi'$. Differentiating $\Psi$ is exactly
+\eqref{eq:beta-zero-differential}.
+
+We verify joint stability of its polynomial numerator directly.
+For $\rho,z\in\RHP$, $a_z/b_z\in\RHP$, by the same disk calculation
+used above, and
+\[
+ G=N^A F(a_z/b_z,b_z/a_z,2z).
+\]
+Consequently $NG$ is jointly stable in $z,\rho$. Its degree in $z$
+is at most $2+2A+m\le3A+2<4(A+1)$. If a stable polynomial $P(z)$
+has degree $e\le q$ and roots $-a_j$ with $\Rea a_j\ge0$, then
+\begin{equation}\label{eq:D-logarithmic}
+ \frac{D_q^{(z)}P}{P}
+    =\sum_{j=1}^{e}\frac{1+a_jz}{z+a_j}+(q-e)z.
+\end{equation}
+Each summand has nonnegative real part on $\RHP$, since
+\[
+ \Rea\frac{1+a_jz}{z+a_j}
+ =\frac{\Rea z(1+|a_j|^2)+\Rea a_j(1+|z|^2)}{|z+a_j|^2}>0.
+\]
+Thus $D_q^{(z)}$ preserves joint stability on this degree range;
+the nonzero constant case is immediate as well. Applying it to $NG$,
+and multiplying by $N^c$, proves stability of the numerator of
+\eqref{eq:beta-zero-differential}. Its degree is at most
+$2c+3A+3<2(p+1)$. Lemma~\ref{lem:functional} therefore proves that
+$Y_0$ is stable or zero. This argument includes $a=1$, where $A=0$
+and $F=1$, and places no upper bound on $c$.
+
+\subsection{Conclusion}
+For a nonzero original slice, \eqref{eq:Y-raw} or
+\eqref{eq:beta-zero-raw} supplies a nonzero stable polynomial equal
+to a positive constant times $\rho^\epsilon Q_{a,b,i}(\rho^2)$.
+If a nonzero zero of this polynomial were not imaginary, its negative
+would be another zero and one of the pair would lie in $\RHP$.
+Therefore every nonzero zero is imaginary, and every zero of $Q$ is
+nonpositive real. A zero of $Q$ at zero is allowed; nonzero constants
+require no root argument. The impossible $d<0$ and $R=0$ slices were
+removed before normalizing the source, and all other zero outputs are
+permitted by the stability-or-zero convention. This proves
+Theorem~\ref{thm:main}.
+
+\appendix
+\section{The formal statement}
+\label{sec:formal}
+
+Theorem~\ref{thm:main} has a Lean formalization in which
+\texttt{Schett.Q} is defined by the finite sum over the original
+weakly increasing plane trees. The final declaration is
+\begin{quote}\small\ttfamily
+theorem twoLabel\_nonpositiveRealZeros (a b i : $\mathbb N$)\\
+\hspace*{1em}(ha : 0 < a) (hb : 0 < b) (hq : Q a b i $\ne$ 0) :\\
+\hspace*{1em}HasNonpositiveRealZeros (Q a b i)
+\end{quote}
+Here the conclusion quantifies over complex zeros and asserts zero
+imaginary part and nonpositive real part. Natural-number division in
+the definition of $Q$ implements the two floor functions in
+\eqref{eq:Q-definition}.
+
+The formalization uses Lean~4.35.0 and pinned library revisions.
+The companion reproducibility note gives the source manifest,
+theorem correspondence and verification procedure. The present
+exposition replaces the formalization's proof of the scalar
+coefficient-functional lemma by the hypergeometric specialization
+described above. The direct residue calculation and the zero-count
+argument in Section~\ref{sec:assembly} also reorganize the frozen
+proof. Thus the final combinatorial theorem is formally verified,
+but these rewritten derivations are not claimed to be step-by-step
+transcriptions of the Lean proof.
+
+
+\section*{Use of generative AI}
+OpenAI Codex was used for mathematical exploration and proof
+ development, preparation and checking of computational code,
+ drafting, and editorial review. It also assisted with
+ checking technical details and references.
+Kimi Code assisted with English exposition and proof transitions.
+
+
+\section*{Public comparison updated 21 December 2026}
+The result is restricted to two positive labels with arbitrary positive multiplicities.
+The public comparison located overlapping special cases, including a singleton
+second label, prefixes with at most five entries, and prefixes with six entries.
+Schubr's third edition gives prefix and stability results
+\url{https://doi.org/10.5281/zenodo.24801596}.
+The six-entry prefix project gives further overlapping cases
+\url{https://github.com/therealamitp/lin-ma-schett-search/tree/ceefa79ff64a265396afac47e656c7e2cf585244}.
+The comparison did not locate a complete public proof with both multiplicities
+arbitrary and every nonzero slice covered. This is a bounded literature
+assessment. It does not establish historical priority or exclude an equivalent
+construction under different terminology. The general multiset conjecture remains
+outside this paper.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{BB2009}
+Julius Borcea and Petter Br{\"a}nd{\'e}n, \emph{The {Lee--Yang} and
+  {P{\'o}lya--Schur} programs. {II}. {Theory} of stable polynomials and
+  applications}, Communications on Pure and Applied Mathematics \textbf{62}
+  (2009), no.~12, 1595--1631.
+
+\bibitem{DLMF}
+\emph{{NIST Digital Library of Mathematical Functions}},
+  \url{https://dlmf.nist.gov/}, Release 1.2.8 of 2026-09-15, F. W. J. Olver, A.
+  B. Olde Daalhuis, D. W. Lozier, B. I. Schneider, R. F. Boisvert, C. W. Clark,
+  B. R. Miller, B. V. Saunders, H. S. Cohl, and M. A. McClain, eds.
+
+\bibitem{JJ2026}
+A.~S. Jooste and K.~Jordaan, \emph{Interlacing of zeros from different
+  sequences of {Meixner--Pollaczek}, {Pseudo--Jacobi} and {Continuous Hahn}
+  polynomials}, Numerical Algorithms \textbf{102} (2026), no.~3, 1553--1566,
+  Published online 14 May 2025.
+
+\bibitem{LM2025}
+Zhicong Lin and Jun Ma, \emph{A symmetry on weakly increasing trees and
+  multiset {Schett} polynomials}, Journal of Combinatorial Theory, Series A
+  \textbf{213} (2025), 106010.
+
+\bibitem{MMP2024}
+Andrei Mart{\'i}nez-Finkelshtein, Rafael Morales, and Daniel Perales,
+  \emph{Real roots of hypergeometric polynomials via finite free convolution},
+  arXiv:2309.10970v3, 2024, Version 3, revised 2 May 2024.
+
+\bibitem{ZZ2026}
+Philip~B. Zhang and Tongyuan Zhao, \emph{Zeros and interlacing for multiset
+  {Eulerian--Narayana} polynomials}, arXiv:2610.00966v1, 2026, Version 1,
+  submitted 1 October 2026.
+
+\end{thebibliography}
+
+\end{document}
